@@ -18,9 +18,7 @@ fn main() {
 
     soplos_sys_cleaner_lib::wait_for_parent(&args);
 
-    if soplos_sys_cleaner_lib::is_running_in_vm() {
-        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
-    }
+    soplos_sys_cleaner_lib::configure_webkit_renderer();
 
     soplos_sys_cleaner_lib::fix_unreachable_input_method();
 

@@ -38,9 +38,9 @@
   $: deLabel = envInfo ? (DE_LABELS[envInfo.desktopEnvironment] ?? envInfo.desktopEnvironment) : "";
   $: protoLabel = envInfo ? (PROTO_LABELS[envInfo.displayProtocol] ?? "") : "";
   $: envLabel = [deLabel, protoLabel].filter(Boolean).join(" · ");
-  // "3.0.0-1-beta" is shown as "3.0.0-beta": the Debian revision never
-  // appears in the interface.
-  $: cleanVersion = appVersion.replace(/-\d+-/, "-");
+  // "3.0.0-1-beta" is shown as "3.0.0-beta" and "3.0.0-1" as "3.0.0": the
+  // Debian revision never appears in the interface.
+  $: cleanVersion = appVersion.replace(/-\d+(?=-|$)/, "");
   $: footerLabel = [envLabel, cleanVersion].filter(Boolean).join(" · ") || "Soplos Sys Cleaner";
 </script>
 

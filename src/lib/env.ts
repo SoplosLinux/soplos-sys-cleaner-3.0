@@ -25,8 +25,8 @@ export function envLabel(info: EnvInfo | null): string {
   return [desktop, protocol].filter(Boolean).join(" · ");
 }
 
-// "3.0.0-1-beta" is shown as "3.0.0-beta": the Debian revision never appears
-// in the interface.
+// "3.0.0-1-beta" is shown as "3.0.0-beta" and "3.0.0-1" as "3.0.0": the Debian
+// revision never appears in the interface.
 export function cleanVersion(version: string): string {
-  return version.replace(/-\d+-/, "-");
+  return version.replace(/-\d+(?=-|$)/, "");
 }

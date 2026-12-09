@@ -10,6 +10,7 @@
   import { scan, stats, refresh, loadStats } from "./lib/scan";
   import { showNotes, toast, modalDepth } from "./lib/ui";
   import { formatBytes } from "./lib/format";
+  import Hero from "./components/Hero.svelte";
   import Sidebar from "./components/Sidebar.svelte";
   import AboutDialog from "./components/AboutDialog.svelte";
   import CategoryPage from "./components/CategoryPage.svelte";
@@ -167,53 +168,40 @@
 
 <svelte:window on:keydown={handleKeydown} />
 
-<div class="h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+<div class="relative h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+{#if $frameless}
+  <div class="absolute right-2 top-[5px] z-40"><WindowControls /></div>
+{/if}
 <div class="flex h-full overflow-hidden">
   <Sidebar {tabs} {active} onSelect={select} {badges} {appVersion} {envInfo} />
 
   <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
-    {#if $frameless}
-      <div class="relative h-7 shrink-0" data-tauri-drag-region>
-        <div class="absolute right-2 top-[3px]"><WindowControls /></div>
-      </div>
-    {/if}
-    <div class="shrink-0 px-4 {$frameless ? 'pt-0' : 'pt-3'}" data-tauri-drag-region="deep">
-      <div
-        class="relative flex min-h-[100px] items-end gap-3 overflow-hidden rounded border border-border p-4"
-        style="background: linear-gradient(rgba(20, 20, 22, 0.25), rgba(20, 20, 22, 0.82)), url('/assets/hero/sys-cleaner-background.jpg'); background-size: cover; background-position: center;"
-      >
-        <div class="min-w-0">
-          <p class="text-[15px] font-semibold text-white">{activeTab.title}</p>
-          <p class="mt-0.5 text-[12px] text-white/70">{activeTab.description}</p>
-        </div>
-        <div class="ml-auto flex shrink-0 flex-wrap gap-1.5">
-          {#if active !== "overview" && active !== "alerts" && active !== "disk"}
-            <button
-              class="flex items-center gap-1.5 rounded-md border bg-black/45 px-[9px] py-1 hover:bg-black/60 {$showNotes
-                ? 'border-primary text-primary'
-                : 'border-white/25 text-white'}"
-              aria-pressed={$showNotes}
-              title="{$_('shell.notes')} (Ctrl+I)"
-              on:click={() => showNotes.update((v) => !v)}
-            >
-              <Eye size={13} />
-              {$_("shell.notes")}
-            </button>
-          {/if}
-          {#if active !== "disk"}
-          <button
-            class="flex items-center gap-1.5 rounded-md border border-white/25 bg-black/45 px-[9px] py-1 text-white hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={$scan.loading}
-            title="{$_('shell.rescan')} (F5)"
-            on:click={rescan}
-          >
-            <RefreshCw size={13} class={$scan.loading ? "animate-spin" : ""} />
-            {$_("shell.rescan")}
-          </button>
-          {/if}
-        </div>
-      </div>
-    </div>
+    <Hero title={activeTab.title} description={activeTab.description} icon={activeTab.icon}>
+      {#if active !== "overview" && active !== "alerts" && active !== "disk"}
+        <button
+          class="flex items-center gap-1.5 rounded-md border bg-black/45 px-[9px] py-1 hover:bg-black/60 {$showNotes
+            ? 'border-primary text-primary'
+            : 'border-white/25 text-white'}"
+          aria-pressed={$showNotes}
+          title="{$_('shell.notes')} (Ctrl+I)"
+          on:click={() => showNotes.update((v) => !v)}
+        >
+          <Eye size={13} />
+          {$_("shell.notes")}
+        </button>
+      {/if}
+      {#if active !== "disk"}
+        <button
+          class="flex items-center gap-1.5 rounded-md border border-white/25 bg-black/45 px-[9px] py-1 text-white hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={$scan.loading}
+          title="{$_('shell.rescan')} (F5)"
+          on:click={rescan}
+        >
+          <RefreshCw size={13} class={$scan.loading ? "animate-spin" : ""} />
+          {$_("shell.rescan")}
+        </button>
+      {/if}
+    </Hero>
     <div id="main-scroll" class="content-scroll flex-1 overflow-y-auto p-4">
       {#key active}
         {#if active === "overview"}

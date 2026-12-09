@@ -2,6 +2,14 @@
 
 All notable changes to Soplos Sys Cleaner are documented in this file.
 
+## [3.0.0-1] - 2026-12-09
+
+### Changed
+
+- The advanced and basic programs share a new hero banner modeled on the other 3.0 Soplos applications. The advanced banner follows the active page and shows its icon, title and description, with Notes and Rescan controls. The basic banner keeps the same full-width style and adds a Rescan control.
+- The window controls of both programs now float in the top-right corner. The basic footer also shows the desktop, display protocol and the package version without the Debian revision.
+- On virtual machines, both binaries now keep WebKitGTK's DMA-BUF renderer enabled and force shared-memory rendering instead of disabling DMA-BUF. This avoids the blank or partially painted windows seen with WebKitGTK 2.54.
+
 ## [3.0.0] - 2026-11-17
 
 First stable release.

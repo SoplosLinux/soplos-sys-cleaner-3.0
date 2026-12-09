@@ -5,7 +5,7 @@ pub(crate) mod utils;
 pub use commands::alerts::{run_check, run_notify};
 pub use commands::launcher::wait_for_parent;
 pub use commands::privileged::run_ops_file;
-pub use utils::{fix_unreachable_input_method, is_running_in_vm};
+pub use utils::{configure_webkit_renderer, fix_unreachable_input_method, is_running_in_vm};
 
 use tauri::{Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 

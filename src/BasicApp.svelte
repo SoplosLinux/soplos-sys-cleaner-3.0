@@ -4,7 +4,7 @@
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { getVersion } from "@tauri-apps/api/app";
   import { _, locale } from "svelte-i18n";
-  import { RefreshCw, Sun, Moon, Globe, ExternalLink, ChevronDown } from "lucide-svelte";
+  import { RefreshCw, Sun, Moon, Globe, ExternalLink, ChevronDown, Sparkles } from "lucide-svelte";
   import { api } from "./lib/api";
   import { envLabel, cleanVersion, type EnvInfo } from "./lib/env";
   import { CATEGORIES, bytesOf, itemsOf } from "./lib/categories";
@@ -18,6 +18,7 @@
   import HealthRing from "./components/HealthRing.svelte";
   import CleanDialog from "./components/CleanDialog.svelte";
   import AboutDialog from "./components/AboutDialog.svelte";
+  import Hero from "./components/Hero.svelte";
   import Toast from "./components/Toast.svelte";
 
   // The basic program: the health ring and one standard cleanup. The standard
@@ -118,33 +119,22 @@
 
 <svelte:window on:click={() => (menuOpen = false)} on:keydown={onKeydown} />
 
-<div class="h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+<div class="relative h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+{#if $frameless}
+  <div class="absolute right-2 top-[5px] z-40"><WindowControls /></div>
+{/if}
 <div class="flex h-full flex-col overflow-hidden">
-  {#if $frameless}
-    <div class="relative h-7 shrink-0" data-tauri-drag-region>
-      <div class="absolute right-2 top-[3px]"><WindowControls /></div>
-    </div>
-  {/if}
-  <div class="shrink-0 px-4 {$frameless ? 'pt-0' : 'pt-3'}" data-tauri-drag-region="deep">
-    <div
-      class="relative flex min-h-[100px] items-end gap-3 overflow-hidden rounded border border-border p-4"
-      style="background: linear-gradient(rgba(20, 20, 22, 0.25), rgba(20, 20, 22, 0.82)), url('/assets/hero/sys-cleaner-background.jpg'); background-size: cover; background-position: center;"
+  <Hero title="Soplos Sys Cleaner" description={$_("basic.subtitle")} icon={Sparkles}>
+    <button
+      class="flex items-center gap-1.5 rounded-md border border-white/25 bg-black/45 px-[9px] py-1 text-white hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-50"
+      disabled={busy}
+      title="{$_('shell.rescan')} (F5)"
+      on:click={() => refresh()}
     >
-      <div class="min-w-0">
-        <p class="text-[15px] font-semibold text-white">Soplos Sys Cleaner</p>
-        <p class="mt-0.5 text-[12px] text-white/70">{$_("basic.subtitle")}</p>
-      </div>
-      <button
-        class="ml-auto flex shrink-0 items-center gap-1.5 rounded-md border border-white/25 bg-black/45 px-[9px] py-1 text-white hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-50"
-        disabled={busy}
-        title="{$_('shell.rescan')} (F5)"
-        on:click={() => refresh()}
-      >
-        <RefreshCw size={13} class={$scan.loading ? "animate-spin" : ""} />
-        {$_("shell.rescan")}
-      </button>
-    </div>
-  </div>
+      <RefreshCw size={13} class={$scan.loading ? "animate-spin" : ""} />
+      {$_("shell.rescan")}
+    </button>
+  </Hero>
 
   <main class="content-scroll flex flex-1 items-center justify-center gap-8 overflow-y-auto p-4">
     <HealthRing {score} loading={$scan.loading} size={200} thickness={5} radius={46} label={$_("dashboard.health")} />

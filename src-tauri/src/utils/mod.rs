@@ -5,12 +5,26 @@ use std::process::Command;
 ///
 /// WebKitGTK's DMA-BUF renderer can fail silently on virtual GPUs (VMware,
 /// VirtualBox, QEMU/KVM, Hyper-V), leaving the window blank with no error.
-/// Callers use this to decide whether to force `WEBKIT_DISABLE_DMABUF_RENDERER=1`.
 pub fn is_running_in_vm() -> bool {
     if detect_virt_via_dmi() {
         return true;
     }
     detect_virt_via_systemd()
+}
+
+/// Keeps WebKitGTK's DMA-BUF renderer on virtual GPUs in shared-memory mode.
+///
+/// Disabling DMA-BUF makes WebKitGTK 2.54 render only parts of some windows.
+/// This must run before GTK/WebKitGTK initializes.
+pub fn configure_webkit_renderer() {
+    if !is_running_in_vm() {
+        return;
+    }
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none()
+        && std::env::var_os("WEBKIT_DMABUF_RENDERER_FORCE_SHM").is_none()
+    {
+        std::env::set_var("WEBKIT_DMABUF_RENDERER_FORCE_SHM", "1");
+    }
 }
 
 /// Falls back to GTK's built-in input method when IBus is selected but cannot

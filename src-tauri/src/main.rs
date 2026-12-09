@@ -29,11 +29,7 @@ fn main() {
     // Started by the basic program: wait for it to exit first.
     soplos_sys_cleaner_lib::wait_for_parent(&args);
 
-    // WebKitGTK's DMA-BUF renderer can leave the window blank on virtual GPUs.
-    // Must be set before the webview initializes, so it happens here in main().
-    if soplos_sys_cleaner_lib::is_running_in_vm() {
-        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
-    }
+    soplos_sys_cleaner_lib::configure_webkit_renderer();
 
     soplos_sys_cleaner_lib::fix_unreachable_input_method();
 
